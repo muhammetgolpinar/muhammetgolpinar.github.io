@@ -1161,3 +1161,80 @@ footer{margin-top:8px!important;padding:0!important;font-size:.75rem!important;t
 @keyframes rzg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.rzb i{animation:none}}
 @media print{.rzw,.durum{display:none!important}}
+
+/* ===== Tasarım iyileştirme katmanı (mevcut stillerin üzerine yazar; silinirse site eski görünüme döner) ===== */
+:root{--r:18px;--sh:0 1px 2px rgba(15,42,71,.05),0 14px 32px -18px color-mix(in srgb,var(--accent) 38%,transparent);--sh-h:0 2px 4px rgba(15,42,71,.06),0 20px 40px -18px color-mix(in srgb,var(--accent) 50%,transparent)}
+:root[data-theme=dark]{--sh:0 1px 2px rgba(0,0,0,.4),0 14px 32px -18px rgba(0,0,0,.7);--sh-h:0 2px 4px rgba(0,0,0,.5),0 20px 40px -18px rgba(0,0,0,.8)}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(1100px 520px at 12% -8%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(900px 480px at 100% 0,color-mix(in srgb,var(--accent) 9%,transparent),transparent 65%),var(--bg);background-attachment:fixed;font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased;line-height:1.65}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Üst çubuk: buzlu cam */
+.bar{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.bar nav a{transition:background .2s,color .2s}
+.bar nav a.on{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+
+/* Kartlar */
+.col{max-width:840px}
+.card{border-radius:var(--r);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--line) 80%,transparent);margin-bottom:16px}
+.pad{padding:26px 30px}
+h2{font-size:1.4rem;letter-spacing:-.015em;margin-bottom:18px}
+
+/* Profil: tek vurgu noktası */
+.banner{height:190px;background:radial-gradient(420px 220px at 85% 10%,rgba(255,255,255,.35),transparent 70%),radial-gradient(360px 200px at 5% 110%,rgba(8,40,90,.45),transparent 70%),linear-gradient(125deg,#7fd0ff 0%,var(--accent) 48%,var(--accent-d) 100%)}
+.avatar{left:30px;top:116px;width:140px;height:140px;border-width:6px;box-shadow:0 0 0 1px var(--line),0 14px 30px -10px rgba(15,42,71,.45)}
+.info{padding:88px 30px 26px}
+.info h1{font-size:2.05rem;letter-spacing:-.025em;line-height:1.1}
+.info .head{font-size:1.1rem;color:var(--sub);margin-top:6px}
+.btn{padding:10px 22px;transition:transform .18s,box-shadow .18s,background .18s}
+.btn.fill{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));box-shadow:0 8px 18px -8px var(--accent)}
+.btn.out:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.btn:hover{transform:translateY(-1px);filter:none}
+.btn:active{transform:none}
+.stats{gap:34px}
+.stats a{transition:color .2s}
+.stats a b{display:block;font-size:1.6rem;line-height:1.1;font-weight:800;color:var(--accent-d);letter-spacing:-.02em}
+.stats a:hover{color:var(--ink)}
+
+/* Satırlar, logolar, etiketler */
+.row{padding:18px 0;transition:background .2s}
+.logo{width:56px;height:56px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.row h3{font-size:1.04rem;letter-spacing:-.005em}
+.row.feat{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,var(--soft)),var(--soft))}
+.tags span{background:color-mix(in srgb,var(--accent) 7%,var(--tagbg));border-color:color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:10px;padding:3px 11px}
+.link{transition:letter-spacing .2s}
+
+/* Süzgeç çipleri ve "daha fazla" */
+.chips{gap:8px}
+.chip{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:hover:not(.on){border-color:var(--accent);color:var(--accent-d)}
+.chip.on{box-shadow:0 6px 14px -6px var(--accent)}
+.more{font-weight:800;color:var(--accent-d);border-radius:0 0 var(--r) var(--r);transition:background .2s}
+
+/* Sertifika belge önizlemeleri ve kurum kartları */
+.bth{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 8px 18px -10px rgba(15,42,71,.35);transition:transform .2s,box-shadow .2s}
+.bth:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--accent),0 14px 24px -12px rgba(15,42,71,.45)}
+.kc{border-radius:16px;transition:transform .2s,box-shadow .2s}
+.kc:hover{transform:translateY(-2px);box-shadow:var(--sh-h)}
+.srch{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.srch:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+
+/* Tek orkestre giriş: yalnızca profil kartı */
+@keyframes mgGiris{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.profile{animation:mgGiris .6s cubic-bezier(.2,.7,.2,1) both}
+
+/* Mobil */
+@media (max-width:560px){
+ .pad{padding:20px 18px}
+ .banner{height:150px}
+ .avatar{left:18px;top:84px;width:116px;height:116px}
+ .info{padding:76px 18px 22px}
+ .info h1{font-size:1.65rem}
+ .row.feat{margin:0 -18px;padding:14px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+ .profile{animation:none}
+ .btn,.chip,.bth,.kc,.bar nav a{transition:none}
+ .btn:hover,.bth:hover,.kc:hover{transform:none}
+}
