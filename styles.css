@@ -833,7 +833,8 @@ a.dcopy{display:block;text-align:center;text-decoration:none;color:var(--ink)}#i
 .lv-a{display:flex;gap:6px;align-items:center}
 .lv-bar{position:absolute;left:0;right:0;bottom:0;height:4px;display:flex;overflow:hidden}
 .lv-bar i{display:block;height:100%}
-.lv-h #lv-p{font-size:.8rem;padding:6px 11px;white-space:nowrap}
+.lv-h #lv-p,.lv-h #lv-xl{font-size:.8rem;padding:6px 11px;white-space:nowrap}
+@media(max-width:420px){.lv-h #lv-p,.lv-h #lv-xl{padding:5px 9px;font-size:.74rem}}
 /* sertifika listesi: kurum kartları, 2 sütun (CV tasarımı) */
 .lv-b .cg{display:flex;flex-direction:column;gap:.55em}
 .lv-b .gp{--gc:#2f4bff}
@@ -1238,3 +1239,15 @@ h2{font-size:1.4rem;letter-spacing:-.015em;margin-bottom:18px}
  .btn,.chip,.bth,.kc,.bar nav a{transition:none}
  .btn:hover,.bth:hover,.kc:hover{transform:none}
 }
+
+/* sertifika tablosu önizleme: boyut / tema seçimi */
+.tbp{z-index:10060}
+.tbp-c{display:flex;flex-wrap:wrap;gap:8px 12px;padding:8px 14px;border-bottom:1px solid var(--line,#d9e2f5);background:var(--card,#fff)}
+.tbp-g{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--tagbg,#eef2fb);border:1px solid var(--line,#d9e2f5)}
+.tbp-g span{font-size:.7rem;font-weight:800;color:var(--muted,#56728f);padding:0 8px 0 10px}
+.tbp-g button{font:inherit;font-weight:800;font-size:.82rem;border:0;background:transparent;color:var(--accent-d,#1e3a7c);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tbp-g button[aria-pressed=true]{background:linear-gradient(135deg,#1e3a7c,#2f4bff);color:#fff}
+.tbp-g button:focus-visible,.tbp .onz-a button:focus-visible{outline:3px solid #2f4bff;outline-offset:2px}
+.tbp .onz-a button:disabled{opacity:.5}
+.tbp .onz-b canvas{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px -12px rgba(15,42,71,.45),0 0 0 1px rgba(15,42,71,.08)}
+.tbp-w{margin:40px 0;font-weight:800;color:var(--muted,#56728f)}
