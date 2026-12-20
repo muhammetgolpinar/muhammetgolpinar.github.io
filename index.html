@@ -157,7 +157,8 @@ window.logoKare=function(im){
 };
 var veri={
 egitim:[["Şehit Büyükelçi İsmail Erez Mesleki ve Teknik Anadolu Lisesi","Bilişim Teknolojileri Alanı","2023 - Günümüz"]],
-sertifikalar:[["Yapay Zeka Okuryazarlığı (Anadolu Üniversitesi)","BTK Akademi","Aralık 2026",[]],
+sertifikalar:[["Web Tasarımının Temelleri: HTML ve CSS","Bilgeİş","Aralık 2026",[]],
+["Yapay Zeka Okuryazarlığı (Anadolu Üniversitesi)","BTK Akademi","Aralık 2026",[]],
 ["Yapay Zeka Etiği","BTK Akademi","Aralık 2026",[]],
 ["Yapay Zeka Hukuku","BTK Akademi","Aralık 2026",[]],
 ["Gıda Okuryazarlığı ve Gıda Güvenliği","Enstitü İstanbul İSMEK","Aralık 2026",[]],
@@ -299,7 +300,9 @@ function rowS(c){return '<div class="row kr" style="--c:'+window.sertKurumRenk(c
 var TOP=[['Bilişim','yapay zeka|chatgpt|claude|copilot|microsoft word|microsoft powerpoint|kvkk|web sitesi|tasarım|renk teorisi|microsoft teams|çevrim içi toplantı|gemini|prompt|html|css|dijital|bilgi teknolojileri|nesnelerin|internet|sosyal medya|medya okuryazarl|bilgi okuryazarl|teknoloji okuryazarl|işletim sistem'],['Çevre','çevre|ekolo|sürdürülebil|geri dönüşüm|sıfır atık|kuraklık|iklim|su okuryazarl'],['Sağlık ve Gelişim','gıda|iş sağlığı|sağlıklı yaşam|sağlıklı beslenme|kumar|öğrenmeyi öğrenme|meslek etiği|bireysel gelişim|trafik|tütün|alkol|madde bağımlı'],['Kültür ve Toplum','kültür|kent yaşam|vatandaşlık|istanbul|medeniyet|aile|farkındalık']];
 function topOf(c){var t=(c[3]||[]).filter(function(x){return TOP.some(function(y){return y[0]===x})})[0];if(t)return t;var a=c[0].toLocaleLowerCase('tr');for(var i=0;i<TOP.length;i++)if(new RegExp(TOP[i][1]).test(a))return TOP[i][0];return ''}
 function topF(n){return function(c){return topOf(c)===n}}
-var flt=[['Tümü',function(){return 1}]].concat(TOP.map(function(t){return [t[0],topF(t[0])]}).filter(function(x){return veri.sertifikalar.some(x[1])})),fi=0,acik=false,LIM=6;
+var UNI_ADLARI=['Yapay Zeka Okuryazarlığı (Anadolu Üniversitesi)','Sosyal Medya İçerik Üretimi (Hedef Kitle Analizi ve Stratejik İletişim)'];
+function uniF(c){return c[4]==='odtu'||c[1]==='Bilgeİş'||UNI_ADLARI.indexOf(c[0])>-1}
+var flt=[['Tümü',function(){return 1}]].concat(TOP.map(function(t){return [t[0],topF(t[0])]}).concat([['Üniversite İş Birliği',uniF]]).filter(function(x){return veri.sertifikalar.some(x[1])})),fi=0,acik=false,LIM=6;
 window.sertFilt=function(){return veri.sertifikalar.filter(flt[fi][1])};
 window.__gk='k';try{if(NS.getItem('sertgk')==='t')window.__gk='t'}catch(e){}
 window.sertTopOf=function(c){return topOf(c)||'Diğer'};window.sertTopNames=TOP.map(function(t){return t[0]});
